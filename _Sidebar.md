@@ -1,4 +1,5 @@
-<div align="center">
-    <img src="https://user-images.githubusercontent.com/65330187/163149015-4e787fd2-a792-494b-ab9b-66204a1be428.png" height="60" width="45" />
-</div>
+
+![logo_2](https://user-images.githubusercontent.com/65330187/163150524-eb342050-8f80-49b1-8ca8-2879801db48d.png)
+
+
 A Nelliosis Project.
