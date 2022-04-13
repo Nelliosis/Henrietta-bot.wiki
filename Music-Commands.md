@@ -12,7 +12,7 @@ Command list is ordered alphabetically. Refer to the below for which command you
 * [`/disconnect`](#disconnect)
 * [`/pause`](#pause)
 * [`/ping`](#ping)
-* [`/play`]()
+* [`/play`](#play)
 * [`/queue`]()
 * [`/resume`]()
 * [`/shuffle`]()
@@ -129,6 +129,63 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 ![](https://user-images.githubusercontent.com/65330187/163162311-f5b06006-156d-4af6-942a-c52e75affca1.png)
 
 
+## `/play`
+**Description:**
+
+A command that calls Henrietta to the voice channel, parse and enqueue the input and play, in such order.
+
+**input:**
+
+Henrietta accepts 2 types of inputs:
+* links of type `playlist` and `track` from platforms **Spotify** and **YouTube**.
+    * playlist is defined as the link you share when you share a Spotify Playlist or YouTube Playlist from the site
+    * track is defined as the link of the YouTube video you get from the browser or when you share a song from Spotify.
+* keywords known as `queries`. Queries are what you enter into the search bar of a browser, YouTube or Google.
+
+Henrietta does not support links from SoundCloud, Deezer, Apple Music or any other platform except Spotify and YouTube.
+
+**Invoke:**
+
+* By Spotify Track link:
+
+![](https://user-images.githubusercontent.com/65330187/163165955-4697fdac-21cf-4c71-a88e-f4205ceb317b.png)
+
+* By Spotify Playlist Link:
+
+![](https://user-images.githubusercontent.com/65330187/163166223-7d94a8d6-60a5-4a50-9b65-0ebdbed5bea7.png)
+
+* By YouTube Video link:
+
+![](https://user-images.githubusercontent.com/65330187/163166472-4cb080cc-48d3-4276-842b-988eb53190f0.png)
+
+* By YouTube Playlist link:
+
+![](https://user-images.githubusercontent.com/65330187/163166712-94ebc440-6d3f-4518-bedb-99bc133d46c5.png)
+
+* By query or keywords or search
+
+![](https://user-images.githubusercontent.com/65330187/163166886-5d86f0fa-da80-4155-8641-a72b544516d2.png)
+
+**Result:**
+
+The `Enqueue` card will change depending on the type of search you have entered. Henrietta has different cards for both playlists and tracks. The `Now Playing` card will automatically show when a track is played.
+
+![Screen Shot 2022-04-13 at 7 05 03 PM](https://user-images.githubusercontent.com/65330187/163167160-84282a29-672c-4f12-a297-0cbf64c315ab.png)
+
+**possible error scenarios:**
+
+* If the invoker tried entering a platform that is not supported, Henrietta will throw an Unsupported Error:
+
+![](https://user-images.githubusercontent.com/65330187/163167800-dc2dc976-e52a-4862-8d2c-f40947d649ed.png)
+
+* If the invoker leaves the input field empty, Discord will not allow you to pass the command: 
+
+![](https://user-images.githubusercontent.com/65330187/163167918-e5f9d5bf-3037-46a3-829b-05e689513b66.png)
+
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+
 ## `title`
 **Description:**
 
@@ -138,14 +195,7 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 
 **Result:**
 
-## `title`
-**Description:**
-
-**input:**
-
-**Invoke:**
-
-**Result:**
+**possible error scenarios:**
 
 ## `title`
 **Description:**
@@ -155,11 +205,13 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 **Invoke:**
 
 **Result:**
+
+**possible error scenarios:**
 
 ## `Call-to-Action Error`
 **Description:**
 
-Is a type of error that is returned to the chat when a the invoker is not connected to a voice channel. The error will not crash Henrietta. It will prompt the invoker to connect to a voice channel.
+Is a type of error that is returned to the chat when the invoker is not connected to a voice channel. The error will not crash Henrietta. It will prompt the invoker to connect to a voice channel.
 
 **example:**
 
