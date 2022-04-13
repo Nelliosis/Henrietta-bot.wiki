@@ -13,11 +13,11 @@ Command list is ordered alphabetically. Refer to the below for which command you
 * [`/pause`](#pause)
 * [`/ping`](#ping)
 * [`/play`](#play)
-* [`/queue`]()
-* [`/resume`]()
-* [`/shuffle`]()
-* [`/skip`]()
-* [`/stop`]()
+* [`/queue`](#queue)
+* [`/resume`](#resume)
+* [`/shuffle`](#shuffle)
+* [`/skip`](#skip)
+* [`/stop`](#stop)
 
 Bad use cases for commands:
 * [`Call-to-action error`](#call-to-action-error)
@@ -32,7 +32,7 @@ A command that simply returns the `Now Playing` card to the chat. It contains so
 
 ### input
 
-Invoke as-is using the Discord Slash system. Does not accept any additional input.
+Invoke as-is. Does not accept any additional input.
 
 ### Invoke
 
@@ -62,7 +62,7 @@ Command that stops music, clears the queue, and disconnect from the voice channe
 
 ### input
 
-Invoke as-is using the Discord Slash system. Does not accept any additional input.
+Invoke as-is. Does not accept any additional input.
 
 ### Invoke
 
@@ -85,7 +85,7 @@ Command that pauses music playback.
 
 ### input
 
-Invoke as-is using the Discord Slash system. Does not accept any additional input.
+Invoke as-is. Does not accept any additional input.
 
 ### Invoke
 
@@ -112,7 +112,7 @@ A simple command to check if Henrietta is online and can receive commands.
 
 ### input
 
-Invoke as-is using the Discord Slash system. Does not accept any additional input.
+Invoke as-is. Does not accept any additional input.
 
 ### Invoke
 
@@ -130,13 +130,13 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 
 
 ## `/play`
-### Description:
+### Description
 
 A command that calls Henrietta to the voice channel, parse and enqueue the input and play, in such order.
 
 ### input
 
-Henrietta accepts 2 types of inputs:
+The `/play` command accepts 2 types of inputs:
 * links of type `playlist` and `track` from platforms **Spotify** and **YouTube**.
     * playlist is defined as the link you share when you share a Spotify Playlist or YouTube Playlist from the site
     * track is defined as the link of the YouTube video you get from the browser or when you share a song from Spotify.
@@ -186,52 +186,219 @@ The `Enqueue` card will change depending on the type of search you have entered.
 * If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
 
 
-## `title`
-**Description:**
+## `/queue`
+### Description
 
-**input:**
+Returns the data in the queue list, maps the number to the track, then display it to the chat. The number before the track title can be used as an optional input to `/skip`.
 
-**Invoke:**
+### input
 
-**Result:**
+The `/queue` command accepts one input of type `number` called `page`. Or simply put, a page number. 
+* If the invoker does not specify a number value, the command defaults to page `1` and will not return an error.
+* the number indicates which part of the queue you want to view. 
+* A Queue page will contain 10 songs per page. 
 
-**possible error scenarios:**
+### Invoke
 
-## `title`
-**Description:**
+* Without entering a page number. The command will still push through, defaulting to page `1`.
 
-**input:**
+![](https://user-images.githubusercontent.com/65330187/163172009-f167e433-8a94-4a77-bad6-e822dcf5bf96.png)
 
-**Invoke:**
+* With entering a page number
 
-**Result:**
+![](https://user-images.githubusercontent.com/65330187/163172131-f3bf35b9-61d8-455f-b39b-7da4a370ad33.png)
 
-**possible error scenarios:**
+### Result
+
+* Top of queue shows the currently playing and the next songs in the list:
+
+![](https://user-images.githubusercontent.com/65330187/163173228-13c2d5ac-9bd7-4d7d-b1d6-3f44b1f04c47.png)
+
+* Bottom row indicates the page number:
+
+![](https://user-images.githubusercontent.com/65330187/163173288-09eb6fc1-b5bd-4ca5-9e49-9d75e02b2ba1.png)
+
+* when invoked with a number, it will the display the page with each song's appropriate position in the queue:
+
+![](https://user-images.githubusercontent.com/65330187/163173620-9c93c2aa-c63a-4374-a56a-8658c3444edc.png)
+
+### possible error scenarios
+
+* When the invoker enters a number that is bigger than the total page number, Henrietta will throw an Invalid Number Error.
+
+![](https://user-images.githubusercontent.com/65330187/163173883-1dddbd7f-acf6-41ad-b9e4-7b8eb3177742.png)
+
+* If the user invoked `/queue` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+* If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
+
+## `/resume`
+### Description
+
+A simple command that resumes a track if it is currently paused.
+
+### input
+
+Invoke as-is. Does not accept any additional input.
+
+### Invoke
+
+![](https://user-images.githubusercontent.com/65330187/163174726-7a93fcb9-6d37-413b-86ea-2f311c64a628.png)
+
+### Result
+
+![](https://user-images.githubusercontent.com/65330187/163174797-51cfa9b9-175e-4db4-b2a2-b2d517a66254.png)
+
+### possible error scenarios
+
+* If the user invoked `/resume` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+* If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
+
+## `/shuffle`
+### Description
+
+A simple command that will shuffle the queue.
+
+### input
+
+Invoke as-is. Does not accept any additional input.
+
+### Invoke
+
+![](https://user-images.githubusercontent.com/65330187/163175238-9cefca8a-a2de-49ab-b087-5f00adeb72a3.png)
+
+### Result
+
+* If the shuffle is successful, it will return the following:
+
+![](https://user-images.githubusercontent.com/65330187/163175633-7f80725b-aff2-4961-b450-0117de2c5af6.png)
+
+* Comparison
+
+<table>
+  <tr>
+    <th>Before</th>
+    <th>After</th>
+  </tr>
+  <tr>
+    <td><img src="https://user-images.githubusercontent.com/65330187/163175510-df26f93e-ca53-4f44-93a9-69b4a680de90.png" /></td>
+    <td><img src="https://user-images.githubusercontent.com/65330187/163175569-1ef031d0-eefd-4d4a-a120-dcd861743c3c.png" /></td>
+</table
+
+### possible error scenarios
+
+* If the user invoked `/shuffle` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+* If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
+
+## `/skip`
+### Description
+
+A command that skips to the next track *or* to a specified track down the list.
+
+### input
+
+The `/skip` command accepts one input of type `number`.
+* Where `Number` refers to the number before the track title in the queue.
+* If the invoker does not enter a number, the command will default to `1` and skip to the next song.
+* It is recommend to use this command in conjunction with `/queue` to find out which song you would like to skip towards.
+
+### Invoke
+
+* For next song only:
+
+![](https://user-images.githubusercontent.com/65330187/163176646-ee55ff6b-a532-4864-99ec-3bdc1c8cc3ef.png)
+
+* For a certain track:
+
+![](https://user-images.githubusercontent.com/65330187/163176966-89a5fe80-ffcc-4812-9364-08b7e4fe646d.png)
+
+### Result
+
+* If a skip is successful, Henrietta will return the following:
+
+![](https://user-images.githubusercontent.com/65330187/163177258-dcd35edd-d3d5-4fe8-9d25-2ed8a3e1d4e9.png)
+
+* The Queue for reference:
+
+![](https://user-images.githubusercontent.com/65330187/163177050-614af8b9-f8cf-46b0-8b50-9d5ad938f12f.png)
+
+* Skip when a number is entered:
+
+![](https://user-images.githubusercontent.com/65330187/163177452-9600ab0f-d974-438f-81ae-4df910406aeb.png)
+
+
+### possible error scenarios
+
+* If the invoker tries to skip towards a number that is bigger than the length of the queue, Henrietta will return a Queue Error
+
+![](https://user-images.githubusercontent.com/65330187/163177761-fba7ef85-0fea-4b12-9dad-d8578df1916b.png)
+
+* If the user invoked `/skip` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+* If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
+
+## `/stop`
+### Description
+
+Is a command that stops the current music and clears the queue. Be careful of this command, this will stop the current music **and** the queue. Use `/skip` or `/skip towards` to stop the current track and skip to another one.
+
+### input
+
+Invoke as-is. Does not accept any additional input.
+
+### Invoke
+
+![](https://user-images.githubusercontent.com/65330187/163178437-d1a2690a-da56-4d8f-b620-89f38299ab02.png)
+
+
+### Result
+
+![](https://user-images.githubusercontent.com/65330187/163178488-aaecff24-2f29-4cfb-a14b-e4f7625837b8.png)
+
+
+### possible error scenarios
+
+* If the user invoked `/stop` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
+
+* If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
+
+* If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
+
 
 ## `Call-to-Action Error`
-**Description:**
+### Description
 
 Is a type of error that is returned to the chat when the invoker is not connected to a voice channel. The error will not crash Henrietta. It will prompt the invoker to connect to a voice channel.
 
-**example:**
+### example
 
 ![](https://user-images.githubusercontent.com/65330187/163147158-b73f0b42-7eb4-4c0b-bcf6-07f6d9a707df.png)
 
 ## `Notice Error`
-**Description:**
+### Description:
 
 Is a type of error that is returned to the chat when Henrietta is not connected to a voice channel and thus, cannot execute the command. She can be called to a voice channel by invoking `/play`.
 
-**example:**
+### example
 
 ![](https://user-images.githubusercontent.com/65330187/163146308-fe51b6eb-f5ea-4e13-bc97-f8f436ec7937.png)
 
 ## `Queue Empty Notice`
-**Description:**
+### Description
 
 Is a type of notice returned to the chat when the Queue is empty. 
 
-**example:**
+### example
 
 ![](https://user-images.githubusercontent.com/65330187/163146739-f265669b-b8da-41a1-9c27-edbf30bef8a8.png)
 
