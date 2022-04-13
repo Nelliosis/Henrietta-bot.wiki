@@ -26,25 +26,25 @@ Bad use cases for commands:
 
 
 ## `/current`
-### Description:
+### Description
 
 A command that simply returns the `Now Playing` card to the chat. It contains song metadata such as the artist, duration and from which platform the metadata was from. The title returns the name as well as the link of the song on its respective metadata platform.
 
-### input:
+### input
 
 Invoke as-is using the Discord Slash system. Does not accept any additional input.
 
-### Invoke:
+### Invoke
 
 ![](https://user-images.githubusercontent.com/65330187/163133908-13b0e8b6-d2ce-4ad6-8db7-b495a98db384.png)
 
-### Result:
+### Result
 
 ![](https://user-images.githubusercontent.com/65330187/163134020-91a52ed9-b764-4fb5-bf7b-f7a761779d95.png)
 
 *artwork and music belong their respective owners. All rights reserved. Used for demonstration purposes only.*
 
-### possible error scenarios:
+### possible error scenarios
 
 * If the user invoked `/current` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
 
@@ -56,48 +56,48 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 
 
 ## `/disconnect`
-**Description:**
+### Description
 
 Command that stops music, clears the queue, and disconnect from the voice channel in such order. Data, or lack thereof in the Queue system does not return an error. The command does not shut down Henrietta. She can be called to a voice channel again using `/play` if a user is currently active in one. 
 
-**input:**
+### input
 
 Invoke as-is using the Discord Slash system. Does not accept any additional input.
 
-**Invoke:**
+### Invoke
 
 ![](https://user-images.githubusercontent.com/65330187/163136753-1fd61700-3e3e-4b7b-90f3-7762feb239b8.png)
 
-**Result:**
+### Result
 
 ![](https://user-images.githubusercontent.com/65330187/163136831-701680f3-005e-4aa7-8654-29b9706c833f.png)
 
-**possible error scenarios:**
+### possible error scenarios
 
 * If the invoker is not in a voice channel, Henrietta will throw a voice connection [`Call-to-action error`](#call-to-action-error).
 
 * If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
 
 ## `/pause`
-**Description:**
+### Description
 
 Command that pauses music playback.
 
-**input:**
+### input
 
 Invoke as-is using the Discord Slash system. Does not accept any additional input.
 
-**Invoke:**
+### Invoke
 
 ![](https://user-images.githubusercontent.com/65330187/163154440-c4b6fa7e-aefe-4bb9-827b-81c8416ec175.png)
 
 
-**Result:**
+### Result
 
 ![](https://user-images.githubusercontent.com/65330187/163154782-c1100af9-a185-4a02-8cb6-c377de3d3ec3.png)
 
 
-**possible error scenarios:**
+### possible error scenarios
 
 * If the user invoked `/pause` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
 
@@ -106,23 +106,23 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 * If Henrietta is not in a voice channel, Henrietta will throw a [`Notice error`](#notice-error).
 
 ## `/ping`
-**Description:**
+### Description
 
 A simple command to check if Henrietta is online and can receive commands.
 
-**input:**
+### input
 
 Invoke as-is using the Discord Slash system. Does not accept any additional input.
 
-**Invoke:**
+### Invoke
 
 ![](https://user-images.githubusercontent.com/65330187/163160742-8f85f189-363a-4f92-b5ed-b94743160383.png)
 
-**Result:**
+### Result
 
 ![](https://user-images.githubusercontent.com/65330187/163160946-8c2d7173-c39c-4046-824d-be34e7d13eed.png)
 
-**possible error scenarios:**
+### possible error scenarios
 
 * Henrietta doesn't respond. In which case, you should contact the administrator hosting Henrietta and restart the bot.
 
@@ -130,11 +130,11 @@ Invoke as-is using the Discord Slash system. Does not accept any additional inpu
 
 
 ## `/play`
-**Description:**
+### Description:
 
 A command that calls Henrietta to the voice channel, parse and enqueue the input and play, in such order.
 
-**input:**
+### input
 
 Henrietta accepts 2 types of inputs:
 * links of type `playlist` and `track` from platforms **Spotify** and **YouTube**.
@@ -144,7 +144,7 @@ Henrietta accepts 2 types of inputs:
 
 Henrietta does not support links from SoundCloud, Deezer, Apple Music or any other platform except Spotify and YouTube.
 
-**Invoke:**
+### Invoke
 
 * By Spotify Track link:
 
@@ -166,13 +166,13 @@ Henrietta does not support links from SoundCloud, Deezer, Apple Music or any oth
 
 ![](https://user-images.githubusercontent.com/65330187/163166886-5d86f0fa-da80-4155-8641-a72b544516d2.png)
 
-**Result:**
+### Result
 
 The `Enqueue` card will change depending on the type of search you have entered. Henrietta has different cards for both playlists and tracks. The `Now Playing` card will automatically show when a track is played.
 
 ![Screen Shot 2022-04-13 at 7 05 03 PM](https://user-images.githubusercontent.com/65330187/163167160-84282a29-672c-4f12-a297-0cbf64c315ab.png)
 
-**possible error scenarios:**
+### possible error scenarios
 
 * If the invoker tried entering a platform that is not supported, Henrietta will throw an Unsupported Error:
 
