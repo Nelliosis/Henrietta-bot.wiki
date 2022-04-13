@@ -15,7 +15,7 @@ Small-scale Discord servers with a population below 20. She is only mean't for a
 **Henrietta is provided on as as-is basis without any warranty. I am not liable to any damages your system might encounter in the use of Henrietta. See the [license](https://github.com/Nelliosis/Henrietta-bot/blob/main/LICENSE) for more information.**
 
 ### Henrietta's Namesake & Lore
-#### Note: does not contain any technical information. Just expounds on lore. Skip to the [Documentation Map](#documentation-map) for technical information.
+**Note: does not contain any technical information. Just expounds on lore. Skip to the [Documentation Map](#documentation-map) for technical information.**
 Henrietta Huckleberry is an original character I conceptualized. She is the personification of my current, hardworking 2013 MacBook Air. She is often together with her sister, Celestia Cloudberry, the personification of my iPhone 7 Plus. 
 
 Henrietta and Celestia are characters set in a futuristic dystopian galactic empire sprawling many galaxies. They are connected to an intergalactic system known as the Berry Network, granting them special powers through modules. Using the Berry Network, Henrietta and Celestia travel around the planets, systems and galaxies where they explore, discover new phenomena, and meet new civilizations.
