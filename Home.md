@@ -39,7 +39,7 @@ Visit different areas that fit your needs:
     <th>Developers</th>
   </tr>
   <tr>
-    <td>Music Commands</td>
+    <td><a href="https://github.com/Nelliosis/Henrietta-bot/wiki/Music-Commands">Music Commands</a></td>
     <td>Handlers</td>
   </tr>
   <tr>
