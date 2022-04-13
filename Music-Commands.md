@@ -26,25 +26,25 @@ Bad use cases for commands:
 
 
 ## `/current`
-**Description:**
+### Description:
 
 A command that simply returns the `Now Playing` card to the chat. It contains song metadata such as the artist, duration and from which platform the metadata was from. The title returns the name as well as the link of the song on its respective metadata platform.
 
-**input:**
+### input:
 
 Invoke as-is using the Discord Slash system. Does not accept any additional input.
 
-**Invoke:**
+### Invoke:
 
 ![](https://user-images.githubusercontent.com/65330187/163133908-13b0e8b6-d2ce-4ad6-8db7-b495a98db384.png)
 
-**Result:**
+### Result:
 
 ![](https://user-images.githubusercontent.com/65330187/163134020-91a52ed9-b764-4fb5-bf7b-f7a761779d95.png)
 
 *artwork and music belong their respective owners. All rights reserved. Used for demonstration purposes only.*
 
-**possible error scenarios:**
+### possible error scenarios:
 
 * If the user invoked `/current` when the queue is empty and nothing is playing, Henrietta will throw a [`Queue Empty Notice`](#queue-empty-notice)
 
