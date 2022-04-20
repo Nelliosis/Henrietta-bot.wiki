@@ -43,7 +43,7 @@ Visit different areas that fit your needs:
     <td>Handlers</td>
   </tr>
   <tr>
-    <td>Poll & Schedule Commands</td>
+    <td><a href="https://github.com/Nelliosis/Henrietta-bot/wiki/Poll-&-Schedule">Poll & Schedule Commands</td>
     <td>Utilities</td>
   </tr>
   <tr>
