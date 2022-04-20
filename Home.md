@@ -52,7 +52,7 @@ Visit different areas that fit your needs:
   </tr>
   <tr>
     <td></td>
-    <td>Roadmap</td>
+    <td><a href="https://github.com/Nelliosis/Henrietta-bot/wiki/Roadmap">Roadmap</td>
   </tr>
 </table
 </div>
