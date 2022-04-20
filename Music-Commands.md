@@ -7,6 +7,9 @@ Welcome to the Music Commands man page. In this section, we will learn about how
 
 # Table of Contents
 
+For the TL;DR:
+* [`Command Overview`](#command-overview)
+
 Command list is ordered alphabetically. Refer to the below for which command you want to understand using:
 * [`/current`](#current)
 * [`/disconnect`](#disconnect)
@@ -23,6 +26,25 @@ Bad use cases for commands:
 * [`Call-to-action error`](#call-to-action-error)
 * [`Notice error`](#notice-error)
 * [`Queue Empty Notice`](#queue-empty-notice)
+
+
+
+## `Command Overview`
+
+### Description
+This is the TL;DR section of the commands page. Read this to get an overview of what each command does.
+
+### Overview
+* [`/current`](#current) - prints the 'Now Playing' card to the chat.
+* [`/disconnect`](#disconnect) - clears the queue, stops the music, and disconnect from the channel in such order.
+* [`/pause`](#pause) - pauses the current track.
+* [`/ping`](#ping) - Check to see if Henrietta is responding to commands.
+* [`/play`](#play) - Play music. Accepts YouTube and Spotify links, as well as search queries.
+* [`/queue`](#queue) - Displays the queue to the chat.
+* [`/resume`](#resume) - resumes the current track.
+* [`/shuffle`](#shuffle) - Shuffles the queue.
+* [`/skip`](#skip) - Skip towards the next song. Can skip to a certain song down the line.
+* [`/stop`](#stop) - stops the music, and clears the queue in such order.
 
 
 ## `/current`
