@@ -40,7 +40,7 @@ This is the TL;DR section of the commands page. Read this to get an overview of 
 * [`/pause`](#pause) - pauses the current track.
 * [`/ping`](#ping) - Check to see if Henrietta is responding to commands.
 * [`/play`](#play) - Play music. Accepts YouTube and Spotify links, as well as search queries.
-* [`/queue`](#queue) - Displays the queue to the chat.
+* [`/queue`](#queue) - Displays the queue to the chat. Has an optional subcommand to clear the queue without stopping music
 * [`/resume`](#resume) - resumes the current track.
 * [`/shuffle`](#shuffle) - Shuffles the queue.
 * [`/skip`](#skip) - Skip towards the next song. Can skip to a certain song down the line.
@@ -215,10 +215,16 @@ Returns the data in the queue list, maps the number to the track, then display i
 
 ### input
 
-The `/queue` command accepts one input of type `number` called `page`. Or simply put, a page number. 
+The `/queue` command has two subcommands: `page` accepting values of type number and `clear` accepting values of type boolean.
+
+`Page`
 * If the invoker does not specify a number value, the command defaults to page `1` and will not return an error.
 * the number indicates which part of the queue you want to view. 
 * A Queue page will contain 10 songs per page. 
+
+`Clear`
+* If the `clear` subcommand is invoked, it will clear the list without stopping the current track.
+* If the invoker selected `False` the command will default to displaying page 1 of the queue.
 
 ### Invoke
 
@@ -229,6 +235,10 @@ The `/queue` command accepts one input of type `number` called `page`. Or simply
 * With entering a page number
 
 ![](https://user-images.githubusercontent.com/65330187/163172131-f3bf35b9-61d8-455f-b39b-7da4a370ad33.png)
+
+* When clear is invoked, Discord will ask you to click either `True` or `False`.
+
+![](https://user-images.githubusercontent.com/65330187/169684500-df1c49be-df28-44cc-89c1-b1db69cbc7f8.png)
 
 ### Result
 
@@ -243,6 +253,10 @@ The `/queue` command accepts one input of type `number` called `page`. Or simply
 * when invoked with a number, it will the display the page with each song's appropriate position in the queue:
 
 ![](https://user-images.githubusercontent.com/65330187/163173620-9c93c2aa-c63a-4374-a56a-8658c3444edc.png)
+
+* Clear is invoked
+
+![](https://user-images.githubusercontent.com/65330187/169684599-64acbec3-efc2-407f-9915-ce79a8723241.png)
 
 ### possible error scenarios
 
